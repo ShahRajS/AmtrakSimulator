@@ -1,1 +1,0 @@
-self.__NEXT_FONT_MANIFEST='{"pages":{},"app":{"/Users/rajshah/Desktop/AmtrakSimulator/src/app/layout":["static/media/13971731025ec697-s.p.woff2","static/media/50af7580c16e943a-s.p.woff2","static/media/565f544356a75cf3-s.p.woff2","static/media/bb3ef058b751a6ad-s.p.woff2"]},"appUsingSizeAdjust":true,"pagesUsingSizeAdjust":false}';

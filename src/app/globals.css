@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  /* Authentic Brass & Soot tokens extracted directly from RailGameArt.html */
+  --bg-table: #221911;
+  --parchment-light: #f4ebd2;
+  --parchment: #efe1bd;
+  --parchment-card: #e8d6a8;
+  --parchment-mid: #d9c393;
+  --parchment-deep: #cdb884;
+  --parchment-edge: #a88a57;
+  --ink-dark: #2a1d10;
+  --ink-soft: #59442b;
+  --ink-light: #f1e4c2;
+  --ink-muted: #d6c398;
+  --brass: #8a6424;
+  --brass-mid: #b98f43;
+  --brass-bright: #c9a352;
+  --oxblood: #7a2a1e;
+  --oxblood-bright: #8e2f25;
+  --moss: #4d6138;
+  --harbor: #35566b;
+  --ocean-sage: #8f9c83;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), "IM Fell English", Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+body {
+  background:
+    radial-gradient(circle at 50% 0%, #3a2a1b 0%, #241910 55%, #18100a 100%);
+  background-attachment: fixed;
+}
+
+/* Visually hidden utility (accessible to screen readers) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--parchment);
+  color: var(--ink-dark);
+  border: 2px solid var(--ink-dark);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.skip-link:focus-visible {
+  inset-block-start: 1rem;
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+/* High-contrast focus ring */
+:where(a, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--oxblood-bright);
+  outline-offset: 2px;
+}
+
+input:user-invalid {
+  border-color: var(--oxblood-bright);
+}
+
+/* Parchment Broadsheet Plaque (matches Freight and Fare card in RailGameArt.html) */
+.frontier-plaque {
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    #f3e6c4 0%,
+    #e8d6a8 65%,
+    #d8c18d 100%
+  );
+  color: var(--ink-dark);
+  border: 2px solid var(--ink-dark);
+  box-shadow:
+    inset 0 0 0 4px #e8d6a8,
+    inset 0 0 0 5.5px var(--brass),
+    0 12px 32px rgba(15, 9, 4, 0.45);
+}
+
+.frontier-inset {
+  background: #f1e4c2;
+  color: var(--ink-dark);
+  border: 1.5px solid var(--ink-dark);
+  box-shadow: inset 0 0 0 1px rgba(138, 100, 36, 0.45);
+}
+
+/* Brass riveted button (primary CTA) */
+.btn-brass {
+  background: linear-gradient(180deg, #c9a352 0%, #a97e33 100%);
+  color: var(--ink-dark);
+  border: 2px solid var(--ink-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 214, 0.55),
+    0 2px 6px rgba(24, 15, 7, 0.35);
+}
+.btn-brass:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+/* Oxblood wax-seal CTA */
+.btn-oxblood {
+  background: linear-gradient(180deg, #8e2f25 0%, #6d2118 100%);
+  color: #f6ebd1;
+  border: 2px solid var(--ink-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 210, 0.28),
+    0 2px 6px rgba(24, 15, 7, 0.35);
+}
+.btn-oxblood:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* Parchment outline button */
+.btn-parchment {
+  background: #efe1bd;
+  color: var(--ink-dark);
+  border: 1.5px solid var(--ink-dark);
+  box-shadow: inset 0 0 0 1px rgba(138, 100, 36, 0.4);
+}
+.btn-parchment:hover:not(:disabled) {
+  background: #f5ebd0;
+  border-color: var(--oxblood);
+}
+
+/* Native <dialog> modal styling & scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: 0;
+  border: 2.5px solid var(--ink-dark);
+  border-radius: 0.75rem;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #f3e6c4 0%,
+    #e8d6a8 70%,
+    #d6bf8b 100%
+  );
+  color: var(--ink-dark);
+  box-shadow:
+    inset 0 0 0 5px #e8d6a8,
+    inset 0 0 0 6.5px var(--brass),
+    0 26px 70px rgba(10, 6, 2, 0.78);
+  max-inline-size: min(94dvw, 680px);
+  max-block-size: 90dvh;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+dialog::backdrop {
+  background: rgba(20, 13, 7, 0.74);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vintage Destination Ticket slip */
+.ticket-card {
+  background: linear-gradient(145deg, #f7eed6 0%, #e6d3a3 100%);
+  color: var(--ink-dark);
+  border: 1.5px solid var(--ink-dark);
+  box-shadow:
+    inset 0 0 0 2px #f4ead0,
+    inset 0 0 0 3px rgba(138, 100, 36, 0.65),
+    0 3px 8px rgba(42, 29, 16, 0.22);
+}
+
+/* Scrollbar styling for parchment panels */
+.rail-scroll {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
